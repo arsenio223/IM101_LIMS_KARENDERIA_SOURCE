@@ -1,0 +1,9 @@
+# Environment Variables
+.env
+
+# Database Credentials
+config/db.php
+
+# System files
+.DS_Store
+Thumbs.db
