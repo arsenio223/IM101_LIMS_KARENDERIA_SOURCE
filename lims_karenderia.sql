@@ -8,6 +8,7 @@
 -- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET FOREIGN_KEY_CHECKS = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -463,15 +464,14 @@ INSERT INTO `sales_line_item` (`line_item_id`, `sales_id`, `dish_name`, `capital
 -- Table structure for table `staff`
 --
 DROP TABLE IF EXISTS `price_history`;
-CREATE TABLE `price_history` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `product_id` int(11) NOT NULL,
-  `old_price` decimal(10,2) NOT NULL,
-  `new_price` decimal(10,2) NOT NULL,
-  `changed_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`),
-  KEY `product_id` (`product_id`),
-  CONSTRAINT `price_history_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`product_id`) ON DELETE CASCADE
+CREATE TABLE price_history (
+  id int(11) NOT NULL AUTO_INCREMENT,
+  product_id int(11) NOT NULL,
+  old_price decimal(10,2) NOT NULL,
+  new_price decimal(10,2) NOT NULL,
+  changed_at timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (id),
+  KEY product_id (product_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 DROP TABLE IF EXISTS `staff`;
@@ -678,6 +678,7 @@ ALTER TABLE `sales`
 ALTER TABLE `sales_line_item`
   ADD CONSTRAINT `sales_line_item_ibfk_1` FOREIGN KEY (`sales_id`) REFERENCES `sales` (`sales_id`) ON DELETE CASCADE;
 COMMIT;
+SET FOREIGN_KEY_CHECKS = 1;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
