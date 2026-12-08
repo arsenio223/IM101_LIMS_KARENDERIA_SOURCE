@@ -2,7 +2,6 @@
 require_once 'includes/auth.php';
 require_login();
 
-// Role Security Block
 if (($_SESSION['role'] ?? 'staff') !== 'owner') {
     header('Location: orders.php');
     exit;
@@ -10,14 +9,13 @@ if (($_SESSION['role'] ?? 'staff') !== 'owner') {
 
 $user = current_user();
 
-// Function Call: fn_get_daily_total
 $stmt = $pdo->prepare("SELECT fn_get_daily_total(?) AS today_total");
 $stmt->execute([date('Y-m-d')]);
 $todayTotal = $stmt->fetchColumn();
 
 $stmt = $pdo->prepare("SELECT COALESCE(SUM(total_profit),0) FROM sales WHERE staff_id=?");
 $stmt->execute([$_SESSION['staff_id']]);
-$weekProfit = $stmt->fetchColumn();
+$allProfit = $stmt->fetchColumn();
 
 $stmt = $pdo->prepare("SELECT COALESCE(SUM(total_sales),0) FROM sales WHERE staff_id=?");
 $stmt->execute([$_SESSION['staff_id']]);
@@ -37,51 +35,40 @@ $sales = $stmt->fetchAll();
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard | Lim's Karenderia</title>
-<link rel="stylesheet" href="assets/css/style.css?v=6">
-<style>
-    #preloader { position: fixed; inset: 0; z-index: 9999; background: var(--white); display: flex; align-items: center; justify-content: center; transition: opacity 0.5s; }
-    .preloader-text { font-family: var(--font-serif); font-style: italic; font-size: 80px; color: var(--brand); }
-    .word { display: inline; opacity: 0; transform: translateY(20px); filter: blur(8px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-    .panel.word { display: block; }
-    .reveal { opacity: 1 !important; transform: translateY(0) !important; filter: blur(0) !important; }
-</style>
+<link rel="stylesheet" href="assets/css/style.css?v=41">
 </head>
 <body class="app-body">
-
-<div id="preloader">
-    <div class="preloader-text"><span id="counter">0</span>%</div>
-</div>
 
 <?php include 'includes/header.php'; ?>
 
 <main class="container">
     <header class="page-head">
         <div>
-            <h1>Welcome back, <span class="word" style="transition-delay: 0.1s;"><?= htmlspecialchars(explode(' ', $user['full_name'])[0]) ?></span></h1>
-            <p class="muted word" style="transition-delay: 0.2s;">Today's Sales: <strong>₱<?= number_format($todayTotal, 2) ?></strong></p>
+            <h1>Welcome back, <?= htmlspecialchars(explode(' ', $user['full_name'])[0]) ?></h1>
+            <p class="muted">Today's Sales: <strong>₱<?= number_format($todayTotal, 2) ?></strong></p>
         </div>
-        <a href="calculator.php" class="btn-primary word" style="transition-delay: 0.3s;">New Entry</a>
+        <a href="calculator.php" class="btn-primary">New Entry</a>
     </header>
 
     <div class="stat-grid">
-        <div class="stat-card word" style="transition-delay: 0.4s;">
+        <div class="stat-card">
             <span class="stat-label">Total Profit</span>
-            <h2>₱<?= number_format($weekProfit, 2) ?></h2>
+            <h2>₱<?= number_format($allProfit, 2) ?></h2>
             <span class="badge badge-green">All-time</span>
         </div>
-        <div class="stat-card word" style="transition-delay: 0.5s;">
+        <div class="stat-card">
             <span class="stat-label">Total Sales</span>
             <h2>₱<?= number_format($allSales, 2) ?></h2>
             <span class="badge badge-green">All-time</span>
         </div>
-        <div class="stat-card word" style="transition-delay: 0.6s;">
+        <div class="stat-card">
             <span class="stat-label">Top Selling Dish</span>
             <h2><?= htmlspecialchars($top['dish_name'] ?? '—') ?></h2>
             <span class="badge badge-orange"><?= $top['qty'] ?? 0 ?> orders</span>
         </div>
     </div>
 
-    <section class="panel word" style="transition-delay: 0.7s;">
+    <section class="panel">
         <div class="panel-head">
             <h3>Recent Calculations</h3>
             <a href="report.php" class="muted small">View Report</a>
@@ -116,38 +103,5 @@ $sales = $stmt->fetchAll();
     </section>
 </main>
 
-<script>
-    // 1. Preloader Logic
-    let count = 0;
-    const counterEl = document.getElementById('counter');
-    const preloader = document.getElementById('preloader');
-    
-    if (counterEl && preloader) {
-        const interval = setInterval(() => {
-            count += Math.floor(Math.random() * 8) + 2;
-            if (count >= 100) {
-                count = 100;
-                clearInterval(interval);
-                counterEl.textContent = '100';
-                setTimeout(() => {
-                    preloader.style.opacity = '0';
-                    setTimeout(() => preloader.style.display = 'none', 500);
-                    revealWords();
-                }, 300);
-            } else {
-                counterEl.textContent = count;
-            }
-        }, 50);
-    } else {
-        document.querySelectorAll('.word').forEach(w => w.classList.add('reveal'));
-    }
-
-    // 2. Word Reveal Logic
-    function revealWords() {
-        document.querySelectorAll('.word').forEach(word => {
-            word.classList.add('reveal');
-        });
-    }
-</script>
 </body>
 </html>

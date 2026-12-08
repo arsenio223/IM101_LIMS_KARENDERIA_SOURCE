@@ -64,15 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Profile | Lim's Karenderia</title>
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=43">
 <style>
+    .panel { opacity: 1 !important; animation: none !important; }
+    .page-head { opacity: 1 !important; animation: none !important; }
     .avatar-circle {
-        width: 56px; height: 56px;
-        background: linear-gradient(135deg, var(--brand-light), var(--brand-soft));
-        color: var(--brand-dark); border-radius: 50%;
-        display: inline-flex; align-items: center; justify-content: center;
-        font-size: 22px; font-weight: 700; margin-bottom: 14px;
-        border: 1px solid var(--brand-soft);
+        width: 56px; height: 56px; background: linear-gradient(135deg, var(--brand-light), var(--brand-soft));
+        color: var(--brand-dark); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+        font-size: 22px; font-weight: 700; margin-bottom: 14px; border: 1px solid var(--brand-soft);
     }
 </style>
 </head>
@@ -83,8 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <main class="container">
     <header class="page-head">
         <div>
-            <h1 class="word">My Profile</h1>
-            <p class="muted word" style="transition-delay: 0.1s;">Manage your account details and password.</p>
+            <h1>My Profile</h1>
+            <p class="muted">Manage your account details and password.</p>
         </div>
     </header>
 
@@ -92,21 +91,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 
     <div class="profile-grid">
-        <!-- Profile Information -->
-        <section class="panel word" style="transition-delay: 0.2s;">
+        <section class="panel">
             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                <div class="avatar-circle">
-                    <?= htmlspecialchars(strtoupper(substr($user['full_name'], 0, 1))) ?>
-                </div>
-                <!-- ROLE BADGE -->
+                <div class="avatar-circle"><?= htmlspecialchars(strtoupper(substr($user['full_name'], 0, 1))) ?></div>
                 <span class="badge <?= $role === 'owner' ? 'badge-orange' : 'badge-green' ?>" style="padding: 6px 12px;">
                     <?= $role === 'owner' ? 'OWNER ACCOUNT' : 'STAFF ACCOUNT' ?>
                 </span>
             </div>
             
-            <div class="panel-head" style="margin-bottom: 6px; margin-top: 12px;">
-                <h3>Profile Information</h3>
-            </div>
+            <div class="panel-head" style="margin-bottom: 6px; margin-top: 12px;"><h3>Profile Information</h3></div>
             <p class="muted small" style="margin-bottom: 16px;">Member since <?= date('F Y', strtotime($user['created_at'])) ?></p>
 
             <form method="POST">
@@ -119,8 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
         </section>
 
-        <!-- Change Password -->
-        <section class="panel word" style="transition-delay: 0.3s;">
+        <section class="panel">
             <div class="panel-head" style="margin-bottom: 6px;"><h3>Change Password</h3></div>
             <p class="muted small" style="margin-bottom: 16px;">Choose a strong password you don't use elsewhere.</p>
 

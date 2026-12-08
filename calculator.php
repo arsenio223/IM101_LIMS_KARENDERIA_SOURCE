@@ -2,7 +2,6 @@
 require_once 'includes/auth.php';
 require_login();
 
-// Role Security Block
 if (($_SESSION['role'] ?? 'staff') !== 'owner') {
     header('Location: orders.php');
     exit;
@@ -25,12 +24,10 @@ if ($editId) {
 
 $today = date('Y-m-d');
 
-// Initialize the tracker
 if (!isset($_SESSION['calculated_order_ids'])) {
     $_SESSION['calculated_order_ids'] = [];
 }
 
-// 1. Fetch ALL orders for today, including the exact purchase_id
 $orderStmt = $pdo->prepare(
     "SELECT pu.purchase_id, pu.customer_id, c.customer_name, 
             p.product_name, pd.quantity, p.cost_price, p.selling_price
@@ -43,7 +40,6 @@ $orderStmt = $pdo->prepare(
 $orderStmt->execute([$today]);
 $rawOrders = $orderStmt->fetchAll();
 
-// 2. Filter out orders that have ALREADY been calculated
 $todayOrders = [];
 $availableCustomers = [];
 
@@ -65,7 +61,12 @@ foreach ($rawOrders as $row) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculate Profits | Lim's Karenderia</title>
-<link rel="stylesheet" href="assets/css/style.css?v=38">
+<link rel="stylesheet" href="assets/css/style.css?v=42">
+<style>
+    /* Force panels to be visible on this page to fix the blank screen */
+    .panel { opacity: 1 !important; animation: none !important; }
+    .page-head { opacity: 1 !important; animation: none !important; }
+</style>
 </head>
 <body class="app-body">
 
@@ -74,14 +75,14 @@ foreach ($rawOrders as $row) {
 <main class="container">
     <header class="page-head">
         <div>
-            <h1 class="word"><?= $existing ? 'Edit Daily Entry' : 'Daily Entry' ?></h1>
-            <p class="muted word" style="transition-delay: 0.1s;">Log your dishes to calculate today's profit.</p>
+            <h1><?= $existing ? 'Edit Daily Entry' : 'Daily Entry' ?></h1>
+            <p class="muted">Log your dishes to calculate today's profit.</p>
         </div>
-        <span class="date-pill word" style="transition-delay: 0.2s;"><?= date('M j, Y') ?></span>
+        <span class="date-pill"><?= date('M j, Y') ?></span>
     </header>
 
     <?php if (!$existing && count($availableCustomers) > 0): ?>
-        <div class="panel word" style="transition-delay: 0.2s; border-left:4px solid var(--brand); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom: 24px;">
+        <div class="panel" style="border-left:4px solid var(--brand); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom: 24px;">
             <div style="flex: 1;">
                 <strong>Import Customer Orders</strong>
                 <p class="muted small" style="margin-top:4px;">Select a customer to import their pending orders into this calculation sheet.</p>
@@ -98,7 +99,7 @@ foreach ($rawOrders as $row) {
             </button>
         </div>
     <?php elseif (!$existing): ?>
-        <div class="panel word" style="transition-delay: 0.2s; margin-bottom: 24px;">
+        <div class="panel" style="margin-bottom: 24px;">
             <p class="muted">All customer orders for today have already been calculated.</p>
         </div>
     <?php endif; ?>
@@ -109,7 +110,7 @@ foreach ($rawOrders as $row) {
         <input type="hidden" name="synced_order_ids" id="synced_order_ids">
         <input type="hidden" name="sales_date" value="<?= $existing['sales_date'] ?? date('Y-m-d') ?>">
 
-        <div class="panel word" style="transition-delay: 0.3s;">
+        <div class="panel">
             <div class="panel-head"><h3>Dishes to Calculate</h3></div>
             <ul id="dishList" class="dish-list" style="min-height: 150px; margin-bottom: 24px;">
                 <li class="muted">No dishes imported yet. Select a customer above to begin.</li>

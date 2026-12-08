@@ -29,15 +29,16 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
-body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; -webkit-font-smoothing: antialiased; cursor: none; /* Custom cursor hides default */ }
-a, button { cursor: none; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; -webkit-font-smoothing: antialiased; }
+a, button { cursor: pointer; }
 a { color: var(--brand-dark); text-decoration: none; transition: color .15s; }
 a:hover { color: var(--brand); }
 h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
 img, svg { display: block; }
 
-/* Custom Cursor */
-.cursor-wrapper { position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+/* Custom Cursor - Hidden but kept to prevent JS errors */
+.cursor-wrapper { display: none !important; } 
+/* Keep the rest of the rules below it just in case */
 .cursor-ring { position: absolute; width: 36px; height: 36px; border: 1.5px solid var(--text); border-radius: 50%; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, background 0.2s; }
 .cursor-dot { position: absolute; width: 6px; height: 6px; background: var(--brand); border-radius: 50%; transform: translate(-50%, -50%); }
 .cursor-hover .cursor-ring { width: 50px; height: 50px; background: rgba(255, 107, 74, 0.1); border-color: var(--brand); }

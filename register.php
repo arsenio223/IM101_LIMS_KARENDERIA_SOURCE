@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="radio-circle"></div>
                         <div class="role-text">
                             <span>Owner</span>
-                            <small>Admin / Manager</small>
+                            <small>Admin</small>
                         </div>
                     </div>
                 </label>
@@ -70,23 +70,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="radio-circle"></div>
                         <div class="role-text">
                             <span>Staff</span>
-                            <small>Cashier / Order Taker</small>
+                            <small>Cashier</small>
                         </div>
                     </div>
                 </label>
             </div>
 
             <label>Full Name</label>
-            <input type="text" name="full_name" placeholder="Jane Doe" required>
+            <input type="text" name="full_name" placeholder="Full Name" required>
 
             <label>Email Address</label>
-            <input type="email" name="email" placeholder="hello@example.com" required>
+            <input type="email" name="email" placeholder="Email Address" required>
 
             <label>Password</label>
-            <input type="password" name="password" placeholder="••••••••" required>
+            <input type="password" name="password" placeholder="Password" required>
 
             <label>Confirm Password</label>
-            <input type="password" name="confirm_password" placeholder="••••••••" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
 
             <button type="submit" class="btn-primary w-full" style="margin-top: 24px;">Create Account</button>
         </form>

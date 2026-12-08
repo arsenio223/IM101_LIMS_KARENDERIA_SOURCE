@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="radio-circle"></div>
                         <div class="role-text">
                             <span>Owner</span>
-                            <small>Admin / Manager</small>
+                            <small>Admin</small>
                         </div>
                     </div>
                 </label>
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="radio-circle"></div>
                         <div class="role-text">
                             <span>Staff</span>
-                            <small>Cashier / Order Taker</small>
+                            <small>Cashier</small>
                         </div>
                     </div>
                 </label>
@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="email" name="email" placeholder="Enter your email" required value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
 
             <label>Password</label>
-            <input type="password" name="password" placeholder="••••••••" required>
+            <input type="password" name="password" placeholder="Enter your password" required>
 
             <button type="submit" class="btn-primary w-full" style="margin-top: 24px;">Log In</button>
         </form>
