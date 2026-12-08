@@ -8,6 +8,7 @@
 -- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET FOREIGN_KEY_CHECKS = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -397,7 +398,276 @@ END$$
 
 DELIMITER ;
 
+<<<<<<< HEAD
+=======
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales_audit`
+--
+
+DROP TABLE IF EXISTS `sales_audit`;
+CREATE TABLE `sales_audit` (
+  `audit_id` int(11) NOT NULL,
+  `sales_id` int(11) NOT NULL,
+  `old_total` decimal(10,2) DEFAULT NULL,
+  `new_total` decimal(10,2) DEFAULT NULL,
+  `old_profit` decimal(10,2) DEFAULT NULL,
+  `new_profit` decimal(10,2) DEFAULT NULL,
+  `changed_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales_line_item`
+--
+
+DROP TABLE IF EXISTS `sales_line_item`;
+CREATE TABLE `sales_line_item` (
+  `line_item_id` int(11) NOT NULL,
+  `sales_id` int(11) NOT NULL,
+  `dish_name` varchar(100) NOT NULL,
+  `capital_per_dish` decimal(10,2) NOT NULL,
+  `price_per_order` decimal(10,2) NOT NULL,
+  `quantity_sold` int(11) NOT NULL,
+  `line_capital` decimal(10,2) NOT NULL,
+  `line_sales` decimal(10,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `sales_line_item`
+--
+
+INSERT INTO `sales_line_item` (`line_item_id`, `sales_id`, `dish_name`, `capital_per_dish`, `price_per_order`, `quantity_sold`, `line_capital`, `line_sales`) VALUES
+(12, 7, 'Fried Chicken', 49.00, 99.00, 10, 490.00, 990.00),
+(43, 29, 'Fried Chicken', 49.00, 99.00, 10, 490.00, 990.00),
+(44, 30, 'Fried Rice', 150.00, 200.00, 20, 3000.00, 4000.00),
+(45, 31, 'Fried Chicken', 49.00, 99.00, 51, 2499.00, 5049.00),
+(46, 32, 'Fried Chicken', 49.00, 99.00, 8, 392.00, 792.00);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `staff`
+--
+DROP TABLE IF EXISTS `price_history`;
+CREATE TABLE price_history (
+  id int(11) NOT NULL AUTO_INCREMENT,
+  product_id int(11) NOT NULL,
+  old_price decimal(10,2) NOT NULL,
+  new_price decimal(10,2) NOT NULL,
+  changed_at timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (id),
+  KEY product_id (product_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+DROP TABLE IF EXISTS `staff`;
+CREATE TABLE `staff` (
+  `staff_id` int(11) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `role` varchar(20) DEFAULT 'staff'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `staff`
+--
+
+INSERT INTO `staff` (`staff_id`, `full_name`, `email`, `password`, `created_at`, `role`) VALUES
+(1, 'John Ericson Lim', 'owner@lims.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '2026-11-26 04:52:47', 'owner'),
+(2, 'Joseph Benedict', 'Joseph@gmail.com', '$2y$10$NideaWAG4CqBg1q5c2gdOutwp7Ep8AylEHec0XtihMJDempfSJfHi', '2026-11-26 06:22:02', 'staff'),
+(3, 'Michael', 'michael@gmail.com', '$2y$10$qrMuYNTZDIk6C394B1U5YuhuoXn4XI/9Twf2f0DZNky17Qk7m66Hi', '2026-12-06 13:30:57', 'staff'),
+(4, 'Art Cruz', 'art@gmail.com', '$2y$10$cIfKWOoihMmPALXmrnkf6umuXlSsLmh3o8OTOktOVcqPZL.0txBT.', '2026-12-06 14:58:49', 'staff');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `activity_log`
+--
+ALTER TABLE `activity_log`
+  ADD PRIMARY KEY (`log_id`);
+
+--
+-- Indexes for table `customer`
+--
+ALTER TABLE `customer`
+  ADD PRIMARY KEY (`customer_id`);
+
+--
+-- Indexes for table `deleted_sales_archive`
+--
+ALTER TABLE `deleted_sales_archive`
+  ADD PRIMARY KEY (`archive_id`);
+
+--
+-- Indexes for table `inventory`
+--
+ALTER TABLE `inventory`
+  ADD PRIMARY KEY (`inventory_id`),
+  ADD KEY `product_id` (`product_id`);
+
+--
+-- Indexes for table `product`
+--
+ALTER TABLE `product`
+  ADD PRIMARY KEY (`product_id`);
+
+--
+-- Indexes for table `purchase`
+--
+ALTER TABLE `purchase`
+  ADD PRIMARY KEY (`purchase_id`),
+  ADD KEY `customer_id` (`customer_id`),
+  ADD KEY `staff_id` (`staff_id`);
+
+--
+-- Indexes for table `purchase_detail`
+--
+ALTER TABLE `purchase_detail`
+  ADD PRIMARY KEY (`detail_id`),
+  ADD KEY `purchase_id` (`purchase_id`),
+  ADD KEY `product_id` (`product_id`);
+
+--
+-- Indexes for table `sales`
+--
+ALTER TABLE `sales`
+  ADD PRIMARY KEY (`sales_id`),
+  ADD KEY `staff_id` (`staff_id`);
+
+--
+-- Indexes for table `sales_audit`
+--
+ALTER TABLE `sales_audit`
+  ADD PRIMARY KEY (`audit_id`);
+
+--
+-- Indexes for table `sales_line_item`
+--
+ALTER TABLE `sales_line_item`
+  ADD PRIMARY KEY (`line_item_id`),
+  ADD KEY `sales_id` (`sales_id`);
+
+--
+-- Indexes for table `staff`
+--
+ALTER TABLE `staff`
+  ADD PRIMARY KEY (`staff_id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `activity_log`
+--
+ALTER TABLE `activity_log`
+  MODIFY `log_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+
+--
+-- AUTO_INCREMENT for table `customer`
+--
+ALTER TABLE `customer`
+  MODIFY `customer_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `deleted_sales_archive`
+--
+ALTER TABLE `deleted_sales_archive`
+  MODIFY `archive_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+
+--
+-- AUTO_INCREMENT for table `inventory`
+--
+ALTER TABLE `inventory`
+  MODIFY `inventory_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `product`
+--
+ALTER TABLE `product`
+  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `purchase`
+--
+ALTER TABLE `purchase`
+  MODIFY `purchase_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+
+--
+-- AUTO_INCREMENT for table `purchase_detail`
+--
+ALTER TABLE `purchase_detail`
+  MODIFY `detail_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+
+--
+-- AUTO_INCREMENT for table `sales`
+--
+ALTER TABLE `sales`
+  MODIFY `sales_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+
+--
+-- AUTO_INCREMENT for table `sales_audit`
+--
+ALTER TABLE `sales_audit`
+  MODIFY `audit_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `sales_line_item`
+--
+ALTER TABLE `sales_line_item`
+  MODIFY `line_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+
+--
+-- AUTO_INCREMENT for table `staff`
+--
+ALTER TABLE `staff`
+  MODIFY `staff_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `inventory`
+--
+ALTER TABLE `inventory`
+  ADD CONSTRAINT `inventory_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`product_id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `purchase`
+--
+ALTER TABLE `purchase`
+  ADD CONSTRAINT `purchase_ibfk_1` FOREIGN KEY (`customer_id`) REFERENCES `customer` (`customer_id`),
+  ADD CONSTRAINT `purchase_ibfk_2` FOREIGN KEY (`staff_id`) REFERENCES `staff` (`staff_id`);
+
+--
+-- Constraints for table `purchase_detail`
+--
+ALTER TABLE `purchase_detail`
+  ADD CONSTRAINT `purchase_detail_ibfk_1` FOREIGN KEY (`purchase_id`) REFERENCES `purchase` (`purchase_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `purchase_detail_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `product` (`product_id`);
+
+--
+-- Constraints for table `sales`
+--
+ALTER TABLE `sales`
+  ADD CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`staff_id`) REFERENCES `staff` (`staff_id`);
+
+--
+-- Constraints for table `sales_line_item`
+--
+ALTER TABLE `sales_line_item`
+  ADD CONSTRAINT `sales_line_item_ibfk_1` FOREIGN KEY (`sales_id`) REFERENCES `sales` (`sales_id`) ON DELETE CASCADE;
+>>>>>>> ec51f7414e701ba8cf26f661b4e463dc98d02743
 COMMIT;
+SET FOREIGN_KEY_CHECKS = 1;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
