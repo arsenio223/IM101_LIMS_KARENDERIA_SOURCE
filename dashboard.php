@@ -9,22 +9,27 @@ if (($_SESSION['role'] ?? 'staff') !== 'owner') {
 
 $user = current_user();
 
-$stmt = $pdo->prepare("SELECT fn_get_daily_total(?) AS today_total");
+// 1. Direct Query for Today's Sales (Bypasses the function to ensure accuracy)
+$stmt = $pdo->prepare("SELECT COALESCE(SUM(total_sales), 0) FROM sales WHERE sales_date = ?");
 $stmt->execute([date('Y-m-d')]);
 $todayTotal = $stmt->fetchColumn();
 
+// 2. All-time Profit
 $stmt = $pdo->prepare("SELECT COALESCE(SUM(total_profit),0) FROM sales WHERE staff_id=?");
 $stmt->execute([$_SESSION['staff_id']]);
 $allProfit = $stmt->fetchColumn();
 
+// 3. All-time Sales
 $stmt = $pdo->prepare("SELECT COALESCE(SUM(total_sales),0) FROM sales WHERE staff_id=?");
 $stmt->execute([$_SESSION['staff_id']]);
 $allSales = $stmt->fetchColumn();
 
+// 4. Top Selling Dish
 $stmt = $pdo->prepare("SELECT li.dish_name, SUM(li.quantity_sold) AS qty FROM sales_line_item li JOIN sales s ON s.sales_id = li.sales_id WHERE s.staff_id = ? GROUP BY li.dish_name ORDER BY qty DESC LIMIT 1");
 $stmt->execute([$_SESSION['staff_id']]);
 $top = $stmt->fetch();
 
+// 5. Recent Calculations
 $stmt = $pdo->prepare("SELECT s.*, (SELECT COUNT(*) FROM sales_line_item li WHERE li.sales_id = s.sales_id) AS items FROM sales s WHERE s.staff_id = ? ORDER BY s.sales_date DESC, s.sales_id DESC LIMIT 10");
 $stmt->execute([$_SESSION['staff_id']]);
 $sales = $stmt->fetchAll();
